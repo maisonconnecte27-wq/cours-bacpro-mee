@@ -1,27 +1,24 @@
 {
   "permissions": {
     "allow": [
-      "read",
-      "write",
-      "edit",
-      "git:add",
-      "git:commit",
-      "git:push",
-      "git:pull",
-      "git:status",
-      "git:diff",
-      "git:log",
-      "npm:install",
-      "npm:run",
-      "python",
-      "typst"
+      "Read",
+      "Write",
+      "Edit",
+      "Grep",
+      "Glob",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git status)",
+      "Bash(git diff)",
+      "Bash(git log)",
+      "Bash(git pull)"
     ],
     "deny": [],
     "ask": [
-      "git:push",
-      "npm:*",
-      "python:*",
-      "typst:*"
+      "Bash(git push *)",
+      "Bash(npm *)",
+      "Bash(python *)",
+      "Bash(typst *)"
     ]
   }
 }
