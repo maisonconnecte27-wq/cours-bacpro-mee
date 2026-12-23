@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Projet cours-bacpro-mee : cours Bac Pro Maintenance et Efficacité Énergétique.
+  // Le fournisseur OmniRoute est déjà configuré globalement (~/.config/opencode/opencode.json).
+  // On ne le duplique pas ici. Aucune clé en clair : {env:OMNIROUTE_API_KEY} si nécessaire.
+  "instructions": ["AGENTS.md"],
+  "default_agent": "build",
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "cours-bacpro-mee/**", "effect": "allow" },
+    { "action": "shell", "resource": "git *", "effect": "ask" },
+    { "action": "shell", "resource": "npm *", "effect": "ask" },
+    { "action": "shell", "resource": "python *", "effect": "ask" },
+    { "action": "shell", "resource": "typst *", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "deny" }
+  ],
+  "watcher": {
+    "ignore": ["node_modules/**", ".git/**", "sortie_pdf/**"]
+  }
+}

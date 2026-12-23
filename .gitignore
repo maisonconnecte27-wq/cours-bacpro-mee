@@ -1,0 +1,41 @@
+# Secrets et variables d'environnement
+.env
+.env.local
+*.env
+*.secret
+secrets/
+
+# Clés API en clair (jamais de clé dans le dépôt)
+*API_KEY*
+*API_SECRET*
+*TOKEN*
+
+# Dépendances
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Caches et build
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+dist/
+build/
+.vercel/
+.next/
+
+# Sortie PDF (peut être volumineux)
+sortie_pdf/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store

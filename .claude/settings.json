@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "read",
+      "write",
+      "edit",
+      "git:add",
+      "git:commit",
+      "git:push",
+      "git:pull",
+      "git:status",
+      "git:diff",
+      "git:log",
+      "npm:install",
+      "npm:run",
+      "python",
+      "typst"
+    ],
+    "deny": [],
+    "ask": [
+      "git:push",
+      "npm:*",
+      "python:*",
+      "typst:*"
+    ]
+  }
+}
