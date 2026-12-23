@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schéma du cycle frigorifique - Bac Pro MEIE Terminale -->
+<!-- Charte A4 : marges 15 mm, 3 couleurs max (noir, bleu, rouge), lisible en N&B -->
+<!-- Toutes les valeurs techniques sont marquées "À VÉRIFIER" -->
+<svg width="210mm" height="297mm" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow-bleu" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#1a5276" />
+    </marker>
+    <marker id="arrow-rouge" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#c0392b" />
+    </marker>
+    <marker id="arrow-noir" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#333333" />
+    </marker>
+    <style>
+      .titre { font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 14px; font-weight: bold; fill: #333333; text-anchor: middle; }
+      .sous-titre { font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 10px; fill: #666666; text-anchor: middle; }
+      .legende { font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 9px; fill: #333333; }
+      .legende-bleu { font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 9px; fill: #1a5276; font-weight: bold; }
+      .legende-rouge { font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 9px; fill: #c0392b; font-weight: bold; }
+      .composant { font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 10px; font-weight: bold; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; }
+      .valeur { font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 8px; fill: #555555; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Titre et en-tête -->
+  <text x="105" y="18" class="titre">Cycle frigorifique - Manipulation des fluides frigorigènes</text>
+  <text x="105" y="32" class="sous-titre">Bac Pro MEIE - Terminale - À VÉRIFIER sur sti.eduscol.education.fr</text>
+
+  <!-- Compresseur (en haut à gauche) -->
+  <rect x="60" y="55" width="30" height="30" rx="5" fill="#333333" stroke="#111111" stroke-width="2" />
+  <text x="75" y="70" class="composant">Compresseur</text>
+  <text x="75" y="88" class="valeur">Refoulement HP (À VÉRIFIER)</text>
+
+  <!-- Condensateur (en haut à droite) -->
+  <rect x="120" y="55" width="30" height="30" rx="5" fill="#333333" stroke="#111111" stroke-width="2" />
+  <text x="135" y="70" class="composant">Condensateur</text>
+  <text x="135" y="88" class="valeur">Refroidissement (À VÉRIFIER)</text>
+
+  <!-- Détendeur (en bas à droite) -->
+  <rect x="120" y="205" width="30" height="30" rx="5" fill="#333333" stroke="#111111" stroke-width="2" />
+  <text x="135" y="220" class="composant">Détendeur</text>
+  <text x="135" y="238" class="valeur">Détente (À VÉRIFIER)</text>
+
+  <!-- Évaporateur (en bas à gauche) -->
+  <rect x="60" y="205" width="30" height="30" rx="5" fill="#333333" stroke="#111111" stroke-width="2" />
+  <text x="75" y="220" class="composant">Évaporateur</text>
+  <text x="75" y="238" class="valeur">Évaporation (À VÉRIFIER)</text>
+
+  <!-- Conduites du cycle -->
+  <!-- Compresseur → Condensateur (haute pression, rouge) -->
+  <line x1="90" y1="55" x2="120" y2="55" stroke="#c0392b" stroke-width="3" marker-end="url(#arrow-rouge)" />
+  <text x="105" y="50" class="legende-rouge">Haute pression (HP)</text>
+
+  <!-- Condensateur → Détendeur (droite, liquide) -->
+  <line x1="150" y1="85" x2="150" y2="205" stroke="#333333" stroke-width="3" marker-end="url(#arrow-noir)" />
+  <text x="162" y="145" class="legende" transform="rotate(90 162 145)">Liquide sous pression</text>
+
+  <!-- Détendeur → Évaporateur (basse pression, bleu) -->
+  <line x1="120" y1="235" x2="90" y2="235" stroke="#1a5276" stroke-width="3" marker-end="url(#arrow-bleu)" />
+  <text x="105" y="245" class="legende-bleu">Basse pression (BP)</text>
+
+  <!-- Évaporateur → Compresseur (gauche, gaz) -->
+  <line x1="60" y1="205" x2="60" y2="85" stroke="#333333" stroke-width="3" marker-end="url(#arrow-noir)" />
+  <text x="48" y="145" class="legende" transform="rotate(-90 48 145)">Gaz à basse pression</text>
+
+  <!-- Légendes des pressions et températures -->
+  <text x="75" y="52" class="valeur">T refoulement (À VÉRIFIER)</text>
+  <text x="135" y="52" class="valeur">T condensation (À VÉRIFIER)</text>
+  <text x="135" y="202" class="valeur">T détente (À VÉRIFIER)</text>
+  <text x="75" y="202" class="valeur">T évaporation (À VÉRIFIER)</text>
+
+  <!-- Note de bas de page -->
+  <text x="105" y="285" class="sous-titre">Schéma vectoriel SVG. Toutes les valeurs techniques sont à vérifier sur le référentiel Bac Pro MEIE et la fiche constructeur.</text>
+</svg>

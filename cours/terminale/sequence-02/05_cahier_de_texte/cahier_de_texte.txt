@@ -1,0 +1,41 @@
+Cahier de texte - Bac Pro MEIE - Terminale
+Sequence : Manipulation des fluides frigorigènes
+Niveau : Terminale
+Discipline : Maintenance et Efficacité Énergétique
+Date à compléter : __/__/__
+
+Séance 1 (1h) :
+Titre : Découverte du cycle frigorifique
+Contenu : Présentation des 4 composants du cycle frigorifique (compresseur, condensateur, détendeur, évaporateur) et des 4 transformations. Schéma du cycle frigorifique en SVG. Sens du cycle : compresseur -> condenseur -> détendeur -> evaporateur -> compresseur.
+Travail à faire : Etiquetage du schéma vierge avec les 4 composants et le sens du cycle.
+
+Séance 2 (1h) :
+Titre : Fluides frigorigènes et familles
+Contenu : Présentation des familles de fluides frigorigènes (HFC, HFO, hydrocarbures, naturels) avec exemples. Lecture d'une FDS (Fiche de Données de Sécurité) exemple. Notion de PRP (Potentiel de Réchauffement Planétaire).
+Travail à faire : Compléter le tableau des fluides (famille, exemple, PRP à verifier).
+
+Séance 3 (1h) :
+Titre : Securite et materiel d'intervention
+Contenu : Rappel des EPI (gants cryogenes, lunettes, tenue). Consignes de securite avant, pendant et apres intervention. Présentation du materiel (station de recuperation, collecteur, detecteur de fuite, balance). Attestation d'aptitude obligatoire.
+Travail à faire : Ecrire les 5 consignes de securite clés. Identifier chaque outil sur le materiel ou les photos.
+
+Séance 4 (1h) :
+Titre : Mise en pratique - questions, calculs, diagnostic
+Contenu : Questionnaire progresif (repérer, comprendre, calculer, diagnostiquer). Calculs de quantites de fluide et de difference HP-BP. Diagnostic de panne simple.
+Travail à faire : Repondre au questionnaire eleve. Corrigé collectif en fin de séance.
+
+Evaluation de la sequence :
+- Repérage des 4 composants : 4 pts
+- Compréhension du cycle : 4 pts
+- Connaissance des fluides et securite : 4 pts
+- Calculs et diagnostic : 4 pts
+Total : 16 pts (à verifier selon l'etablissement)
+
+Rappels de securite :
+- Consignation électrique avant toute intervention.
+- Attestation d'aptitude en cours de validite.
+- Port des EPI (gants cryogenes, lunettes).
+- Recuperation du fluide, jamais de rejet dans l'atmosphere.
+- Aération du local. Interdiction de flamme nue.
+
+A verifier : Toutes les valeurs techniques (pressions, températures, charges, PRP) sont à verifier sur le référentiel Bac Pro MEIE (sti.eduscol.education.fr) et sur la notice constructeur.
