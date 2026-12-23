@@ -2,7 +2,7 @@
   "$schema": "https://opencode.ai/config.json",
   // Projet cours-bacpro-mee : cours Bac Pro Maintenance et Efficacité Énergétique.
   // Le fournisseur OmniRoute est déjà configuré globalement (~/.config/opencode/opencode.json).
-  // On ne le duplique pas ici. Aucune clé en clair : {env:OMNIROUTE_API_KEY} si nécessaire.
+  // On ne le duplique pas ici. Aucune clé en clair : {env:NOM} uniquement.
   "instructions": ["AGENTS.md"],
   "default_agent": "build",
   "permissions": [
@@ -12,8 +12,66 @@
     { "action": "shell", "resource": "npm *", "effect": "ask" },
     { "action": "shell", "resource": "python *", "effect": "ask" },
     { "action": "shell", "resource": "typst *", "effect": "ask" },
-    { "action": "shell", "resource": "*", "effect": "deny" }
+    { "action": "shell", "resource": "*", "effect": "deny" },
+    { "action": "github_*", "resource": "*", "effect": "ask" },
+    { "action": "opencode_read_mcp_resource", "resource": "*", "effect": "allow" }
   ],
+  "mcp": {
+    "timeout": {
+      "startup": 45000,
+      "catalog": 30000,
+      "execution": 600000
+    },
+    "servers": {
+      "github": {
+        "type": "local",
+        "command": ["npx", "-y", "github/github-mcp-server"],
+        "environment": {
+          "GITHUB_TOKEN": "{env:GITHUB_TOKEN}"
+        },
+        "disabled": false
+      },
+      "filesystem": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem"],
+        "cwd": ".",
+        "environment": {}
+      },
+      "fetch": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-fetch"],
+        "cwd": ".",
+        "environment": {}
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp"],
+        "cwd": ".",
+        "environment": {}
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "oauth": false,
+        "headers": {},
+        "disabled": false
+      }
+    }
+  },
+  "skills": ["./.claude/skills"],
+  // Agents avec modèle OmniRoute assigné (fournisseur configuré globalement, non dupliqué).
+  // Modèle de repli en cas de quota : le modèle global par défaut (omniroute/omniroute-combo)
+  // est utilisé automatiquement par OpenCode si le modèle d'un agent est indisponible.
+  "agents": {
+    "redacteur-cours": {
+      "model": "omniroute/omniroute-combo",
+      "mode": "subagent"
+    },
+    "dev-simulateur": {
+      "model": "omniroute/omniroute-combo",
+      "mode": "subagent"
+    }
+  },
   "watcher": {
     "ignore": ["node_modules/**", ".git/**", "sortie_pdf/**"]
   }
