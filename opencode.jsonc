@@ -3,7 +3,10 @@
   // Projet cours-bacpro-mee : cours Bac Pro Maintenance et Efficacité Énergétique.
   // Le fournisseur OmniRoute est déjà configuré globalement (~/.config/opencode/opencode.json).
   // On ne le duplique pas ici. Aucune clé en clair : {env:NOM} uniquement.
-  "instructions": [".claude/OPENCODE.md"],
+  "instructions": [
+    ".opencode/regles-cours.md",
+    ".claude/OPENCODE.md"
+  ],
   "default_agent": "build",
   "permissions": [
     { "action": "read", "resource": "*", "effect": "allow" },
