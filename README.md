@@ -23,4 +23,19 @@ Voir `AGENTS.md` (règles de rédaction, charte A4, zéro invention technique, s
 ## Configuration
 - `opencode.jsonc` : configuration OpenCode (pas de clé en clair, OmniRoute configuré globalement).
 - `.claude/settings.json` : permissions projet pour Claude Code.
+- `.mcp.json` : serveurs MCP déclarés pour Claude Code (github, filesystem, fetch, playwright, context7).
 - `.gitignore` : secrets, caches, node_modules, sortie_pdf.
+
+## Activation des outils système
+Dans chaque nouveau terminal PowerShell, activez la chaîne d'outils :
+```powershell
+cd C:\Users\steph\cours-bacpro-mee
+& ./tools/activate.ps1
+```
+Ceci ajoute au PATH : Java (PlantUML), ImageMagick (magick), et les outils locaux du projet.
+
+## Compétences (skills) importées
+Les compétences `pdf`, `docx`, `pptx`, `xlsx`, `frontend-design` proviennent du dépôt `anthropics/skills` (licence Apache 2.0, dépôt maintenu). Elles sont installées dans `.claude/skills/anthropics/`. Voir `assets/SKILLS_LICENCES.md`.
+
+## Modèles OpenCode
+Les agents `redacteur-cours` et `dev-simulateur` utilisent le modèle `omniroute/omniroute-combo` (fournisseur OmniRoute configuré globalement, aucune clé en clair dans le dépôt). En cas de quota atteint, OpenCode bascule automatiquement sur le modèle global par défaut.
