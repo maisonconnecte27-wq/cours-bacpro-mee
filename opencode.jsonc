@@ -12,6 +12,8 @@
     { "action": "shell", "resource": "npm *", "effect": "ask" },
     { "action": "shell", "resource": "python *", "effect": "ask" },
     { "action": "shell", "resource": "typst *", "effect": "ask" },
+    { "action": "shell", "resource": "wkhtmltopdf *", "effect": "ask" },
+    { "action": "shell", "resource": "pdflatex *", "effect": "ask" },
     { "action": "shell", "resource": "*", "effect": "deny" },
     { "action": "github_*", "resource": "*", "effect": "ask" },
     { "action": "opencode_read_mcp_resource", "resource": "*", "effect": "allow" }
