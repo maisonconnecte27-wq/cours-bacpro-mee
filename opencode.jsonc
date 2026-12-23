@@ -11,6 +11,7 @@
   "permissions": [
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "edit", "resource": "cours-bacpro-mee/**", "effect": "allow" },
+    { "action": "skill", "resource": "cours", "effect": "allow" },
     { "action": "shell", "resource": "git *", "effect": "ask" },
     { "action": "shell", "resource": "npm *", "effect": "ask" },
     { "action": "shell", "resource": "python *", "effect": "ask" },
