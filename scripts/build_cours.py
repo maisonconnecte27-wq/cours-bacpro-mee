@@ -5,7 +5,7 @@
 #
 # Usage : python scripts/build_cours.py cours/<nom>/<nom>.md
 #
-# Dépendances : python (stdlib), wkhtmltopdf (via scripts/html_to_pdf.py ou appel direct)
+# Dépendances : python (stdlib), markdown, pyyaml, wkhtmltopdf
 #               generate_image (outil OpenCode) pour les blocs Mermaid et illustrations manquantes
 
 import os
@@ -14,11 +14,13 @@ os.environ["PATH"] = os.pathsep.join(
     p for p in os.environ["PATH"].split(os.pathsep) if "Tesseract" not in p
 )
 
-import sys
 import re
-import os
+import sys
 import subprocess
 from pathlib import Path
+
+import yaml
+import markdown
 
 # ---------------------------------------------------------------------------
 # Chemins
@@ -41,16 +43,15 @@ def write_file(p: Path, content: str) -> None:
 
 
 def parse_front_matter(text: str):
-    """Extrait le front-matter YAML (--- ... ---) et retourne (meta, body)."""
+    """Extrait le front-matter YAML (--- ... ---) avec pyyaml et retourne (meta, body)."""
     meta = {}
     body = text
     m = re.match(r"^---\s*\n(.*?)\n---\s*\n", text, re.DOTALL)
     if m:
-        yaml_block = m.group(1)
-        for line in yaml_block.splitlines():
-            if ":" in line:
-                key, val = line.split(":", 1)
-                meta[key.strip()] = val.strip()
+        try:
+            meta = yaml.safe_load(m.group(1)) or {}
+        except yaml.YAMLError:
+            meta = {}
         body = text[m.end():]
     return meta, body
 
@@ -65,18 +66,64 @@ def slugify(text: str) -> str:
 # Conversions Markdown -> HTML
 # ---------------------------------------------------------------------------
 
+MERMAID_BLOCKS = {}   # index -> code mermaid
 MERMAID_COUNTER = [0]
 ILLUSTRATION_COUNTER = [0]
 
 
-def convert_mermaid_blocks(html: str, course_dir: Path, img_dir: Path):
-    """Remplace chaque bloc ```mermaid ... ``` par une image générée."""
+def protect_mermaid_blocks(text: str) -> str:
+    """Remplace chaque bloc ```mermaid ... ``` par un marqueur HTML temporaire.
+    Le code mermaid est stocké dans MERMAID_BLOCKS pour traitement ultérieur."""
     def replacer(match):
         mermaid_code = match.group(1).strip()
         MERMAID_COUNTER[0] += 1
         idx = MERMAID_COUNTER[0]
+        MERMAID_BLOCKS[idx] = mermaid_code
+        return f'\n<!-- MERMAID-{idx} -->\n'
+    return re.sub(r"```mermaid\n(.*?)\n```", replacer, text, flags=re.DOTALL)
 
-        # Construire un prompt d'image à partir du code mermaid
+
+CALLOUT_BLOCKS = {}   # index -> (type, texte)
+CALLOUT_COUNTER = [0]
+
+
+def protect_callouts(text: str) -> str:
+    """Remplace les encadrés > [!TYPE] par des marqueurs HTML temporaires.
+    Les données sont stockées dans CALLOUT_BLOCKS pour traitement ultérieur."""
+    pattern = re.compile(
+        r"^>\s*\\[(!DEFINITION|!RETENIR|!ATTENTION|!EXEMPLE|!ASTUCE)\\]\\s*(.*)$\n"
+        r"((?:^>\\s*.*$\n)*)",
+        re.MULTILINE,
+    )
+
+    def replacer(match):
+        callout_type = match.group(1)
+        first_line = match.group(2).strip()
+        rest = match.group(3)
+
+        body_lines = []
+        for line in rest.splitlines():
+            line = line.strip()
+            if line.startswith(">"):
+                body_lines.append(line[1:].strip())
+            elif line:
+                body_lines.append(line)
+
+        all_text = " ".join([first_line] + body_lines) if first_line else " ".join(body_lines)
+        CALLOUT_COUNTER[0] += 1
+        idx = CALLOUT_COUNTER[0]
+        CALLOUT_BLOCKS[idx] = (callout_type, all_text)
+        return f'\n<!-- CALLOUT-{idx} -->\n'
+
+    return pattern.sub(replacer, text)
+
+
+def restore_mermaid_blocks(html: str, course_dir: Path, img_dir: Path) -> str:
+    """Remplace les marqueurs <!-- MERMAID-N --> par des images générées."""
+    def replacer(match):
+        idx = int(match.group(1))
+        mermaid_code = MERMAID_BLOCKS.get(idx, "")
+
         lines = [l.strip() for l in mermaid_code.splitlines() if l.strip()]
         nodes = []
         edges = []
@@ -101,7 +148,6 @@ def convert_mermaid_blocks(html: str, course_dir: Path, img_dir: Path):
         img_name = f"mermaid-{idx}.png"
         img_path = img_dir / img_name
 
-        # Tenter de générer l'image via OpenCode
         try:
             from tools import generate_image  # type: ignore
             generate_image({
@@ -111,89 +157,65 @@ def convert_mermaid_blocks(html: str, course_dir: Path, img_dir: Path):
                 "resolution": "1K",
             })
         except Exception:
-            # Si generate_image n'est pas disponible, on laisse un placeholder
             pass
 
         if img_path.exists():
             return (
-                f'<figure class="mermaid">\n'
+                f'\n<figure class="mermaid">\n'
                 f'  <img src="{img_name}" alt="Schéma Mermaid {idx}">\n'
                 f'  <figcaption>Schéma {idx} — {desc[:80]}</figcaption>\n'
-                f'</figure>'
+                f'</figure>\n'
             )
         else:
-            # Fallback : bloc de texte préformaté
             return (
-                f'<div class="mermaid-fallback">\n'
+                f'\n<div class="mermaid-fallback">\n'
                 f'<pre>{mermaid_code}</pre>\n'
                 f'<p><em>(Schéma Mermaid {idx} — image non générée, code source affiché)</em></p>\n'
-                f'</div>'
+                f'</div>\n'
             )
 
-    return re.sub(r"```mermaid\n(.*?)\n```", replacer, html, flags=re.DOTALL)
+    return re.sub(r"<!-- MERMAID-(\\d+) -->", replacer, html)
 
 
-def convert_callouts(html: str) -> str:
-    """Convertit les encadrés > [!TYPE] en divs HTML avec classes CSS."""
-    # Pattern : > [!TYPE] suivi de lignes > texte
-    pattern = re.compile(
-        r"^>\s*\[(!DEFINITION|!RETENIR|!ATTENTION|!EXEMPLE|!ASTUCE)\]\s*(.*)$\n"
-        r"((?:^>\s*.*$\n)*)",
-        re.MULTILINE,
-    )
+def restore_callouts(html: str) -> str:
+    """Remplace les marqueurs <!-- CALLOUT-N --> par des divs HTML stylisées."""
+    class_map = {
+        "!DEFINITION": "box-definition",
+        "!RETENIR": "box-retenir",
+        "!ATTENTION": "box-attention",
+        "!EXEMPLE": "box-exemple",
+        "!ASTUCE": "box-astuce",
+    }
+    title_map = {
+        "!DEFINITION": "Définition",
+        "!RETENIR": "À retenir",
+        "!ATTENTION": "Attention",
+        "!EXEMPLE": "Exemple",
+        "!ASTUCE": "Astuce",
+    }
 
     def replacer(match):
-        callout_type = match.group(1)
-        first_line = match.group(2).strip()
-        rest = match.group(3)
-
-        # Extraire le texte des lignes >
-        body_lines = []
-        for line in rest.splitlines():
-            line = line.strip()
-            if line.startswith(">"):
-                body_lines.append(line[1:].strip())
-            elif line:
-                body_lines.append(line)
-
-        all_text = " ".join([first_line] + body_lines) if first_line else " ".join(body_lines)
-
-        class_map = {
-            "!DEFINITION": "box-definition",
-            "!RETENIR": "box-retenir",
-            "!ATTENTION": "box-attention",
-            "!EXEMPLE": "box-exemple",
-            "!ASTUCE": "box-astuce",
-        }
-        title_map = {
-            "!DEFINITION": "Définition",
-            "!RETENIR": "À retenir",
-            "!ATTENTION": "Attention",
-            "!EXEMPLE": "Exemple",
-            "!ASTUCE": "Astuce",
-        }
-
+        idx = int(match.group(1))
+        callout_type, all_text = CALLOUT_BLOCKS.get(idx, ("!DEFINITION", ""))
         css_class = class_map.get(callout_type, "box-definition")
         title = title_map.get(callout_type, "Encadré")
-
         return (
-            f'<div class="box {css_class}">\n'
+            f'\n<div class="box {css_class}">\n'
             f'<div class="box-title">{title}</div>\n'
             f'<p>{all_text}</p>\n'
-            f'</div>'
+            f'</div>\n'
         )
 
-    return pattern.sub(replacer, html)
+    return re.sub(r"<!-- CALLOUT-(\\d+) -->", replacer, html)
 
 
-def convert_images(html: str, course_dir: Path, img_dir: Path):
-    """Vérifie que les images référencées existent, sinon tente de les générer."""
+def check_and_generate_images(html: str, course_dir: Path, img_dir: Path) -> str:
+    """Vérifie que les images ![alt](src) existent, sinon tente de les générer."""
     def replacer(match):
         alt = match.group(1)
         src = match.group(2)
         src_path = Path(src)
 
-        # Si le chemin est relatif, chercher dans img_dir ou course_dir
         if not src_path.is_absolute():
             candidates = [
                 img_dir / src,
@@ -227,99 +249,39 @@ def convert_images(html: str, course_dir: Path, img_dir: Path):
             return f'<p><em>(Image "{alt}" non disponible)</em></p>'
         return match.group(0)
 
-    return re.compile(r"!\[([^\]]*)\]\(([^)]+)\)").sub(replacer, html)
+    return re.compile(r"!\\[([^\\]]*)\\]\\(([^)]+)\\)").sub(replacer, html)
 
 
 def md_to_body_html(md_text: str, course_dir: Path, img_dir: Path) -> str:
-    """Convertit le corps Markdown en HTML (sans les balises <html>/<head>)."""
+    """Convertit le corps Markdown en HTML (sans les balises <html>/<head>).
+
+    Ordre de traitement :
+    1. Protéger les blocs Mermaid (marqueurs)
+    2. Protéger les encadrés > [!TYPE] (marqueurs)
+    3. Convertir le reste avec la bibliothèque markdown
+    4. Restaurer les blocs Mermaid (génération d'images)
+    5. Restaurer les encadrés (divs HTML)
+    6. Vérifier/générer les images référencées
+    """
     html = md_text
 
-    # 1. Blocs Mermaid -> images
-    html = convert_mermaid_blocks(html, course_dir, img_dir)
+    # 1. Protéger les blocs Mermaid
+    html = protect_mermaid_blocks(html)
 
-    # 2. Encadrés > [!TYPE]
-    html = convert_callouts(html)
+    # 2. Protéger les encadrés > [!TYPE]
+    html = protect_callouts(html)
 
-    # 3. Images
-    html = convert_images(html, course_dir, img_dir)
+    # 3. Convertir le Markdown restant en HTML (bibliothèque markdown)
+    html = markdown.markdown(html, extensions=["tables", "fenced_code", "attr_list"])
 
-    # 4. Titres
-    html = re.sub(r"^# (.*?)$", r"<h1>\1</h1>", html, flags=re.MULTILINE)
-    html = re.sub(r"^## (.*?)$", r"<h2>\1</h2>", html, flags=re.MULTILINE)
-    html = re.sub(r"^### (.*?)$", r"<h3>\1</h3>", html, flags=re.MULTILINE)
+    # 4. Restaurer les blocs Mermaid -> images
+    html = restore_mermaid_blocks(html, course_dir, img_dir)
 
-    # 5. Listes à puces (- ou *)
-    html = re.sub(r"^\- (.*?)$", r"<li>\1</li>", html, flags=re.MULTILINE)
-    html = re.sub(r"^\* (.*?)$", r"<li>\1</li>", html, flags=re.MULTILINE)
-    # Envelopper les blocs de <li> consécutifs dans <ul>
-    html = re.sub(r"((?:<li>.*</li>\n?)+)", r"<ul>\1</ul>", html, flags=re.DOTALL)
+    # 5. Restaurer les encadrés -> divs HTML
+    html = restore_callouts(html)
 
-    # 6. Listes numérotées (1. 2. ...)
-    html = re.sub(r"^\d+\. (.*?)$", r"<li>\1</li>", html, flags=re.MULTILINE)
-    html = re.sub(r"((?:<li>.*</li>\n?)+)", r"<ol>\1</ol>", html, flags=re.DOTALL)
-
-    # 7. Tableaux Markdown simples
-    lines = html.splitlines()
-    out_lines = []
-    in_table = False
-    table_rows = []
-
-    for line in lines:
-        stripped = line.strip()
-        if stripped.startswith("|") and "|" in stripped:
-            cells = [c.strip() for c in stripped.strip("|").split("|")]
-            if not in_table:
-                in_table = True
-                table_rows = []
-            if all(set(c) <= set("-: ") for c in cells):
-                continue
-            table_rows.append(cells)
-            continue
-
-        if in_table:
-            # Émettre le tableau
-            tbl = ['<table>']
-            for i, row in enumerate(table_rows):
-                tag = "th" if i == 0 else "td"
-                cells_html = "".join(f"<{tag}>{c}</{tag}>" for c in row)
-                tbl.append(f"<tr>{cells_html}</tr>")
-            tbl.append("</table>")
-            out_lines.append("\n".join(tbl))
-            table_rows = []
-            in_table = False
-
-        out_lines.append(line)
-
-    if in_table:
-        tbl = ['<table>']
-        for i, row in enumerate(table_rows):
-            tag = "th" if i == 0 else "td"
-            cells_html = "".join(f"<{tag}>{c}</{tag}>" for c in row)
-            tbl.append(f"<tr>{cells_html}</tr>")
-        tbl.append("</table>")
-        out_lines.append("\n".join(tbl))
-
-    html = "\n".join(out_lines)
-
-    # 8. Paragraphes (lignes non vides non déjà en balise)
-    lines = html.splitlines()
-    out_lines = []
-    for line in lines:
-        stripped = line.strip()
-        if stripped == "":
-            out_lines.append("")
-            continue
-        if stripped.startswith("<") and stripped.endswith(">"):
-            out_lines.append(line)
-            continue
-        # Ligne isolée -> paragraphe
-        out_lines.append(f"<p>{stripped}</p>")
-
-    html = "\n".join(out_lines)
-
-    # 9. Gras et italique
-    html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html)
-    html = re.sub(r"\*(.+?)\*", r"<em>\1</em>", html)
+    # 6. Vérifier/générer les images référencées
+    html = check_and_generate_images(html, course_dir, img_dir)
 
     return html
 
