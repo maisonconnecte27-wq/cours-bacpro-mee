@@ -5,8 +5,8 @@
 #
 # Usage : python scripts/build_cours.py cours/<nom>/<nom>.md
 #
-# Dépendances : python (stdlib), markdown, pyyaml, wkhtmltopdf
-#               generate_image (outil OpenCode) pour les blocs Mermaid et illustrations manquantes
+# Dépendances : python (stdlib), markdown, pyyaml, wkhtmltopdf, mermaid-cli (mmdc)
+#               generate_image (outil OpenCode) pour les illustrations manquantes (fallback Mermaid)
 
 import os
 os.environ.setdefault("WEASYPRINT_DLL_DIRECTORIES", r"C:\msys64\ucrt64\bin")
@@ -28,6 +28,7 @@ import markdown
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CSS_PATH = PROJECT_ROOT / "assets" / "cours.css"
 WKHTMLTOPDF = Path(r"C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe")
+MMDC = Path(r"C:\Users\steph\AppData\Roaming\npm\mmdc.CMD")
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -148,16 +149,26 @@ def restore_mermaid_blocks(html: str, course_dir: Path, img_dir: Path) -> str:
         img_name = f"mermaid-{idx}.png"
         img_path = img_dir / img_name
 
+        # Générer le schéma avec Mermaid CLI (mmdc) -> PNG
         try:
-            from tools import generate_image  # type: ignore
-            generate_image({
-                "prompt": prompt,
-                "path": str(img_path),
-                "aspect": "16:9",
-                "resolution": "1K",
-            })
-        except Exception:
-            pass
+            result = subprocess.run(
+                [
+                    str(MMDC),
+                    "-i", "-",  # lire le code sur stdin
+                    "-o", str(img_path),
+                    "-t", "default",
+                    "-b", "white",
+                    "-w", "1200",
+                ],
+                input=mermaid_code,
+                text=True,
+                capture_output=True,
+                timeout=60,
+            )
+            if result.returncode != 0:
+                print(f"[AVERTISSEMENT] mmdc a échoué pour le schéma {idx} : {result.stderr.strip()}")
+        except Exception as e:
+            print(f"[AVERTISSEMENT] mmdc indisponible pour le schéma {idx} : {e}")
 
         if img_path.exists():
             return (
@@ -167,6 +178,25 @@ def restore_mermaid_blocks(html: str, course_dir: Path, img_dir: Path) -> str:
                 f'</figure>\n'
             )
         else:
+            # Fallback : essayer generate_image (OpenCode)
+            try:
+                from tools import generate_image  # type: ignore
+                generate_image({
+                    "prompt": prompt,
+                    "path": str(img_path),
+                    "aspect": "16:9",
+                    "resolution": "1K",
+                })
+            except Exception:
+                pass
+
+            if img_path.exists():
+                return (
+                    f'\n<figure class="mermaid">\n'
+                    f'  <img src="{img_name}" alt="Schéma Mermaid {idx}">\n'
+                    f'  <figcaption>Schéma {idx} — {desc[:80]}</figcaption>\n'
+                    f'</figure>\n'
+                )
             return (
                 f'\n<div class="mermaid-fallback">\n'
                 f'<pre>{mermaid_code}</pre>\n'
