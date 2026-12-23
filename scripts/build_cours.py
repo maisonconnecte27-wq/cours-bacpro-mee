@@ -8,6 +8,12 @@
 # Dépendances : python (stdlib), wkhtmltopdf (via scripts/html_to_pdf.py ou appel direct)
 #               generate_image (outil OpenCode) pour les blocs Mermaid et illustrations manquantes
 
+import os
+os.environ.setdefault("WEASYPRINT_DLL_DIRECTORIES", r"C:\msys64\ucrt64\bin")
+os.environ["PATH"] = os.pathsep.join(
+    p for p in os.environ["PATH"].split(os.pathsep) if "Tesseract" not in p
+)
+
 import sys
 import re
 import os
