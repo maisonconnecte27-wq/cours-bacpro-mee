@@ -38,11 +38,17 @@ Sens du cycle : Compresseur → Condensateur → Détendeur → Évaporateur →
 
 ## Formules et calculs (À VÉRIFIER)
 
-| Objet | Formule | Exemple |
-|-------|---------|---------|
-| Quantité de fluide restante | Fluide initial − Fluide récupéré | 2,5 kg − 0,8 kg = 1,7 kg |
-| Différence HP − BP | Pression HP − Pression BP | À VÉRIFIER sur place |
-| Charge de fluide | Voir étiquette constructeur | À VÉRIFIER |
+| Objet | Formule | Exemple | Note |
+|-------|---------|---------|------|
+| Quantité de fluide restante | Fluide initial − Fluide récupéré | 2,5 kg − 0,8 kg = 1,7 kg | — |
+| Différence HP − BP | Pression HP − Pression BP | À VÉRIFIER sur place | — |
+| Charge de fluide | Voir étiquette constructeur | À VÉRIFIER | — |
+| Pression absolue | Pabs = Prel + 1,013 bar | 8,50 + 1,013 = 9,51 bar | Nécessaire pour lire la table de saturation (À VÉRIFIER) |
+| Surchauffe | SH = Tasp − Tsat(Pabs) | 12,0 − 10,0 = 2,0 K | Plage usuelle : 5 à 10 K (À VÉRIFIER) |
+| Équilibre du détendeur | Pb = Pévap + Pressort | — | La membrane compare les pressions (À VÉRIFIER) |
+
+Plages usuelles de surchauffe à l'aspiration : 5 à 10 K (ordres de grandeur, À VÉRIFIER selon le constructeur).
+
 
 ---
 

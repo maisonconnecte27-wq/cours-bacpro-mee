@@ -6,7 +6,7 @@ Rappeler les consignes de sécurité obligatoires avant toute intervention sur u
 ## 1. Habilitation et qualifications (À VÉRIFIER)
 
 - Habilitation électrique adaptée à l'intervention (consignation avant toute ouverture du circuit électrique).
-- **Attestation d'aptitude à la manipulation des fluides frigorigènes** en cours de validité (catégories I à V selon le type d'intervention).
+- **Attestation d'aptitude F-Gaz à la manipulation des fluides frigorigènes** en cours de validité (catégories I à V selon le type d'intervention).
 - Formation aux risques chimiques (fiches de données de sécurité - FDS).
 
 ## 2. Équipements de protection individuelle (EPI)

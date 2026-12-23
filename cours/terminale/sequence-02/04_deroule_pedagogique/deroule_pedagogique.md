@@ -14,7 +14,7 @@
 | 1 | 1 h | Découvrir le cycle frigorifique et ses 4 composants | Schéma SVG, fiche synthèse |
 | 2 | 1 h | Identifier les fluides, les familles et les risques | Tableau fluides, FDS |
 | 3 | 1 h | Sécurité et matériel d'intervention | Fiche sécurité, EPI |
-| 4 | 1 h | Mise en pratique : questions, calculs, diagnostic | Questionnaire élève, corrigé |
+| 4 | 1 h | Mise en pratique : questions, calculs, diagnostic, détendeur et surchauffe | Questionnaire élève (Parties A à E), corrigé, simulateur surchauffe (optionnel) |
 
 ---
 
@@ -55,8 +55,8 @@
 
 | Durée | Activité professeur | Activité élèves | Supports | Différenciation | Évaluation |
 |-------|--------------------|-----------------|----------|-----------------|------------|
-| 10 min | Distribution du questionnaire élève | Lecture des consignes | Questionnaire élève | Lecture à voix haute pour les élèves en difficulté | — |
-| 30 min | Circulation et aide individuelle | Répondre aux questions (répérer, comprendre, calculer, diagnostiquer) | Questionnaire, fiche synthèse, tableau fluides | Questions 1-4 prioritaires pour les élèves en difficulté | Correction des réponses |
+| 10 min | Distribution du questionnaire élève | Lecture des consignes | Questionnaire élève (Parties A à E) | Lecture à voix haute pour les élèves en difficulté | — |
+| 30 min | Circulation et aide individuelle | Répondre aux questions (répérer, comprendre, calculer, diagnostiquer, détendeur et surchauffe) | Questionnaire, fiche synthèse, tableau fluides, simulateur surchauffe (optionnel) | Questions 1-4 prioritaires pour les élèves en difficulté | Correction des réponses |
 | 15 min | Correction collective au tableau | Correction et justification | Corrigé professeur | — | Oral + notation |
 | 5 min | Synthèse de la séquence | Écrire ce qu'on retient | Fiche synthèse "À retenir" | — | Oral |
 
@@ -83,7 +83,8 @@
 | Compréhension du cycle | Questions orales + écrites | 4 pts |
 | Connaissance des fluides et sécurité | Tableau fluides + fiche sécurité | 4 pts |
 | Calculs et diagnostic | Questionnaire (Q5 à Q8) | 4 pts |
-| **Total** | | **16 pts** |
+| Détendeur et surchauffe | Questionnaire (Q9 à Q10) | 4 pts |
+| **Total** | | **20 pts** |
 
 ---
 

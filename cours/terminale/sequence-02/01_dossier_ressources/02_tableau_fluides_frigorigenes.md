@@ -6,16 +6,16 @@
 
 ## Fluides frigorigènes — familles et caractéristiques
 
-| Fluide | Famille | Type d'utilisation | PRP (À VÉRIFIER) | Attestation d'aptitude requise (À VÉRIFIER) | Remarques |
-|--------|---------|--------------------|------------------|--------------------------------------------|-----------|
-| R-134a | HFC | Réfrigération domestique, climatisation auto | À VÉRIFIER | À VÉRIFIER | Fluide courant, en cours de réduction |
-| R-410A | HFC mélange | Climatisation split, pompes à chaleur | À VÉRIFIER | À VÉRIFIER | Haute pression, mélange zéotrope |
-| R-407C | HFC mélange | Climatisation, remplacement R-22 | À VÉRIFIER | À VÉRIFIER | Mélange zéotrope |
-| R-32 | HFC | Climatisation split résidentiel | À VÉRIFIER | À VÉRIFIER | Légèrement inflammable (A2L) |
-| R-290 (propane) | Hydrocarbure | Réfrigération commerciale | À VÉRIFIER | À VÉRIFIER | Inflammable (A3), charge limitée |
-| R-744 (CO₂) | Naturel | Réfrigération commerciale, pompes à chaleur | À VÉRIFIER | À VÉRIFIER | Très haute pression (transcritique) |
-| R-717 (ammoniaque) | Naturel | Réfrigération industrielle | À VÉRIFIER | À VÉRIFIER | Toxique, utilisé en milieu industriel |
-| R-1234yf | HFO | Climatisation automobile | À VÉRIFIER | À VÉRIFIER | Remplace le R-134a, A2L |
+| Fluide | Famille | Type d'utilisation | PRP (À VÉRIFIER) | Attestation d'aptitude requise (À VÉRIFIER) | Type de détendeur associé (À VÉRIFIER) | Remarques |
+|--------|---------|--------------------|------------------|--------------------------------------------|--------------------------------------|-----------|
+| R-134a | HFC | Réfrigération domestique, climatisation auto | À VÉRIFIER | À VÉRIFIER | Thermostatique ou capillaire (À VÉRIFIER) | Fluide courant, en cours de réduction |
+| R-410A | HFC mélange | Climatisation split, pompes à chaleur | À VÉRIFIER | À VÉRIFIER | Thermostatique ou électronique (À VÉRIFIER) | Haute pression, mélange zéotrope |
+| R-407C | HFC mélange | Climatisation, remplacement R-22 | À VÉRIFIER | À VÉRIFIER | Thermostatique (À VÉRIFIER) | Mélange zéotrope |
+| R-32 | HFC | Climatisation split résidentiel | À VÉRIFIER | À VÉRIFIER | Thermostatique ou électronique (À VÉRIFIER) | Légèrement inflammable (A2L) |
+| R-290 (propane) | Hydrocarbure | Réfrigération commerciale | À VÉRIFIER | À VÉRIFIER | Capillaire ou thermostatique (À VÉRIFIER) | Inflammable (A3), charge limitée |
+| R-744 (CO₂) | Naturel | Réfrigération commerciale, pompes à chaleur | À VÉRIFIER | À VÉRIFIER | Électronique (À VÉRIFIER) | Très haute pression (transcritique) |
+| R-717 (ammoniaque) | Naturel | Réfrigération industrielle | À VÉRIFIER | À VÉRIFIER | Thermostatique ou électronique (À VÉRIFIER) | Toxique, utilisé en milieu industriel |
+| R-1234yf | HFO | Climatisation automobile | À VÉRIFIER | À VÉRIFIER | Thermostatique (À VÉRIFIER) | Remplace le R-134a, A2L |
 
 ## Sécurité par famille (À VÉRIFIER)
 
@@ -35,6 +35,16 @@
 | Collecteur (manifold) | Lecture des pressions HP/BP | Échelle des manomètres |
 | Détecteur de fuite | Localisation des fuites de fluide | Seuil de détection |
 | Balance de chargement | Pesée précise du fluide recharge | Précision au gramme |
+
+## Familles de détendeurs (À VÉRIFIER)
+
+| Famille | Principe | Avantages | Limites | Usage typique |
+|---------|----------|-----------|---------|---------------|
+| Thermostatique | Bulbe, membrane, ressort | Autonome, sans électricité, s'adapte aux charges variables | Réglage manuel, bulbe fragile, inertie thermique | Climatisation, froid commercial |
+| Électronique | Sondes T et P + calculateur + moteur pas à pas | Surchauffe précise et stable, diagnostic, alarmes, supervision | Coût plus élevé, alimentation et réglages requis | Groupes de froid, chambres froides, pompes à chaleur |
+| Capillaire | Tube calibré, perte de charge crée la détente | Simple, robuste, peu coûteux, aucune pièce mobile | Débit presque constant, pas de régulation de surchauffe | Réfrigérateur, congélateur, petite climatisation |
+
+Le détendeur ne « fabrique » pas de froid : il abaisse la pression du liquide. C'est l'évaporation de ce liquide dans l'évaporateur, à basse pression, qui capte la chaleur.
 
 ## Rappels réglementaires (À VÉRIFIER)
 

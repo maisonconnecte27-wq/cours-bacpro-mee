@@ -72,5 +72,19 @@
 
 ---
 
+## Partie E — Détendeur et surchauffe (complément)
+
+### Q9 — Quel est le rôle du détendeur thermostatique dans le cycle frigorifique ?
+
+À compléter :
+
+---
+
+### Q10 — Quelle est la formule pour calculer la surchauffe ? Quelles plages de surchauffe sont usuelles à l'aspiration ?
+
+À compléter (formule et plage) :
+
+---
+
 **Fin du questionnaire élève.**  
 **À VÉRIFIER :** toutes les valeurs techniques (pressions, températures, quantités) doivent être confirmées sur le référentiel Bac Pro MEIE et la notice constructeur avant toute intervention réelle.

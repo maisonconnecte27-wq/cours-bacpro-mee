@@ -86,6 +86,20 @@ Réponse attendue :
 
 ---
 
-**Barème indicatif (À VÉRIFIER selon l'établissement)** : Q1 (4 pts), Q2 (2 pts), Q3 (2 pts), Q4 (2 pts), Q5 (2 pts), Q6 (2 pts), Q7 (2 pts), Q8 (2 pts) = 18 pts.
+## Partie E — Détendeur et surchauffe (complément)
+
+### Q9 — Quel est le rôle du détendeur thermostatique dans le cycle frigorifique ?
+
+Réponse attendue : Le détendeur est placé entre le condenseur et l'évaporateur. Il abaisse la pression du liquide frigorigène de haute pression (HP) vers basse pression (BP), régule le débit de liquide injecté dans l'évaporateur, sépare la zone HP de la zone BP, et protège le compresseur en assurant une surchauffe suffisante à la sortie de l'évaporateur. Il ne « fabrique » pas de froid : c'est l'évaporation du liquide dans l'évaporateur qui capte les calories.
+
+---
+
+### Q10 — Quelle est la formule pour calculer la surchauffe ? Quelles plages de surchauffe sont usuelles à l'aspiration ?
+
+Réponse attendue : Formule : SH = Tasp − Tsat(Pabs), avec Pabs = Prel + 1,013 bar. Plage usuelle : 5 à 10 K à l'aspiration (ordres de grandeur, À VÉRIFIER selon le constructeur).
+
+---
+
+**Barème indicatif (À VÉRIFIER selon l'établissement)** : Q1 (4 pts), Q2 (2 pts), Q3 (2 pts), Q4 (2 pts), Q5 (2 pts), Q6 (2 pts), Q7 (2 pts), Q8 (2 pts), Q9 (2 pts), Q10 (2 pts) = 20 pts.
 
 **Note** : Toutes les valeurs techniques marquées "À VÉRIFIER" doivent être confirmées sur le référentiel Bac Pro MEIE et la notice constructeur.
